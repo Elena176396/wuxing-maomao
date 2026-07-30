@@ -1,0 +1,193 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .bazi-root { font-family: var(--font-sans); padding: 1rem 0; }
+  .pillars { display: flex; justify-content: center; gap: 12px; margin-bottom: 24px; }
+  .pillar { text-align: center; width: 120px; }
+  .pillar-label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 2px; }
+  .pillar-box { border: 0.5px solid var(--border-strong); border-radius: 12px; overflow: hidden; }
+  .tg { padding: 16px 0; font-size: 28px; font-weight: 500; border-bottom: 0.5px solid var(--border); }
+  .dz { padding: 16px 0; font-size: 28px; font-weight: 500; }
+  .wx-row { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+  .wx-tag { font-size: 10px; padding: 1px 6px; border-radius: 4px; }
+  .cang { font-size: 11px; color: var(--text-muted); margin-top: 6px; padding: 0 4px; line-height: 1.6; }
+
+  .wx-金 { background: #F1EFE8; color: #5F5E5A; }
+  .wx-木 { background: #EAF3DE; color: #3B6D11; }
+  .wx-水 { background: #E6F1FB; color: #185FA5; }
+  .wx-火 { background: #FCEBEB; color: #A32D2D; }
+  .wx-土 { background: #FAEEDA; color: #854F0B; }
+
+  @media (prefers-color-scheme: dark) {
+    .wx-金 { background: #444441; color: #D3D1C7; }
+    .wx-木 { background: #27500A; color: #C0DD97; }
+    .wx-水 { background: #0C447C; color: #B5D4F4; }
+    .wx-火 { background: #791F1F; color: #F7C1C1; }
+    .wx-土 { background: #633806; color: #FAC775; }
+  }
+
+  .day-highlight .pillar-box { border-color: var(--border-accent); border-width: 1.5px; }
+  .day-highlight .pillar-label { color: var(--text-accent); font-weight: 500; }
+
+  .section { margin-bottom: 20px; }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 10px; letter-spacing: 1px; }
+
+  .wx-bars { display: flex; flex-direction: column; gap: 6px; }
+  .wx-bar-row { display: flex; align-items: center; gap: 8px; }
+  .wx-bar-label { width: 24px; font-size: 14px; text-align: center; font-weight: 500; }
+  .wx-bar-track { flex: 1; height: 22px; background: var(--surface-0); border-radius: 4px; position: relative; overflow: hidden; }
+  .wx-bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; display: flex; align-items: center; padding-left: 8px; }
+  .wx-bar-count { font-size: 11px; font-weight: 500; }
+  .wx-bar-note { font-size: 11px; color: var(--text-muted); margin-left: 6px; min-width: 30px; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .info-card { background: var(--surface-1); border-radius: 8px; padding: 12px; }
+  .info-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .info-value { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .info-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  .relation-list { display: flex; flex-direction: column; gap: 6px; }
+  .relation-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); padding: 6px 10px; background: var(--surface-1); border-radius: 8px; }
+  .relation-pillar { font-weight: 500; color: var(--text-primary); min-width: 60px; }
+  .relation-arrow { color: var(--text-muted); }
+  .relation-type { font-weight: 500; }
+  .type-食伤 { color: #854F0B; } .type-财星 { color: #3B6D11; }
+  .type-官杀 { color: #185FA5; } .type-印星 { color: #A32D2D; }
+  @media (prefers-color-scheme: dark) {
+    .type-食伤 { color: #FAC775; } .type-财星 { color: #C0DD97; }
+    .type-官杀 { color: #B5D4F4; } .type-印星 { color: #F7C1C1; }
+  }
+
+  .missing-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 16px; font-size: 13px; font-weight: 500; background: #EAF3DE; color: #3B6D11; border: 0.5px solid #97C459; }
+  @media (prefers-color-scheme: dark) { .missing-badge { background: #173404; color: #C0DD97; border-color: #3B6D11; } }
+</style>
+
+<h2 class="sr-only">八字排盘与五行分析结果</h2>
+<div class="bazi-root">
+
+<div class="pillars">
+  <div class="pillar">
+    <div class="pillar-label">年柱</div>
+    <div class="pillar-box">
+      <div class="tg">戊</div>
+      <div class="dz">戌</div>
+    </div>
+    <div class="wx-row"><span class="wx-tag wx-土">土</span><span class="wx-tag wx-土">土</span></div>
+    <div class="cang">藏 戊辛丁</div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-label">月柱</div>
+    <div class="pillar-box">
+      <div class="tg">辛</div>
+      <div class="dz">酉</div>
+    </div>
+    <div class="wx-row"><span class="wx-tag wx-金">金</span><span class="wx-tag wx-金">金</span></div>
+    <div class="cang">藏 辛</div>
+  </div>
+
+  <div class="pillar day-highlight">
+    <div class="pillar-label">日柱 · 日主</div>
+    <div class="pillar-box">
+      <div class="tg">丙</div>
+      <div class="dz">辰</div>
+    </div>
+    <div class="wx-row"><span class="wx-tag wx-火">火</span><span class="wx-tag wx-土">土</span></div>
+    <div class="cang">藏 戊乙癸</div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-label">时柱</div>
+    <div class="pillar-box">
+      <div class="tg">壬</div>
+      <div class="dz">辰</div>
+    </div>
+    <div class="wx-row"><span class="wx-tag wx-水">水</span><span class="wx-tag wx-土">土</span></div>
+    <div class="cang">藏 戊乙癸</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">五行分布（主气）</div>
+  <div class="wx-bars">
+    <div class="wx-bar-row">
+      <div class="wx-bar-label" style="color:#854F0B">土</div>
+      <div class="wx-bar-track"><div class="wx-bar-fill wx-土" style="width:100%"><span class="wx-bar-count" style="color:#633806">4</span></div></div>
+      <div class="wx-bar-note">偏旺</div>
+    </div>
+    <div class="wx-bar-row">
+      <div class="wx-bar-label" style="color:#5F5E5A">金</div>
+      <div class="wx-bar-track"><div class="wx-bar-fill wx-金" style="width:50%"><span class="wx-bar-count" style="color:#444441">2</span></div></div>
+      <div class="wx-bar-note"></div>
+    </div>
+    <div class="wx-bar-row">
+      <div class="wx-bar-label" style="color:#A32D2D">火</div>
+      <div class="wx-bar-track"><div class="wx-bar-fill wx-火" style="width:25%"><span class="wx-bar-count" style="color:#791F1F">1</span></div></div>
+      <div class="wx-bar-note">偏弱</div>
+    </div>
+    <div class="wx-bar-row">
+      <div class="wx-bar-label" style="color:#185FA5">水</div>
+      <div class="wx-bar-track"><div class="wx-bar-fill wx-水" style="width:25%"><span class="wx-bar-count" style="color:#0C447C">1</span></div></div>
+      <div class="wx-bar-note">偏弱</div>
+    </div>
+    <div class="wx-bar-row">
+      <div class="wx-bar-label" style="color:#3B6D11">木</div>
+      <div class="wx-bar-track"><div class="wx-bar-fill wx-木" style="width:0%"></div></div>
+      <div class="wx-bar-note"><span class="missing-badge"><i class="ti ti-alert-circle" aria-hidden="true" style="font-size:14px"></i> 缺</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-label">日主（日元）</div>
+      <div class="info-value">丙火 · 阳火</div>
+      <div class="info-sub">太阳之火，光明磊落</div>
+    </div>
+    <div class="info-card">
+      <div class="info-label">喜用神</div>
+      <div class="info-value" style="color:#3B6D11">木</div>
+      <div class="info-sub">木生火，助日主</div>
+    </div>
+    <div class="info-card">
+      <div class="info-label">年命纳音</div>
+      <div class="info-value">平地木</div>
+      <div class="info-sub">戊戌 · 进山之狗</div>
+    </div>
+    <div class="info-card">
+      <div class="info-label">日柱纳音</div>
+      <div class="info-value">沙中土</div>
+      <div class="info-sub">丙辰</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">日主与各柱关系</div>
+  <div class="relation-list">
+    <div class="relation-item">
+      <span class="relation-pillar">年干 戊(土)</span>
+      <span class="relation-arrow">→</span>
+      <span>火生土</span>
+      <span class="relation-arrow">→</span>
+      <span class="relation-type type-食伤">食伤</span>
+    </div>
+    <div class="relation-item">
+      <span class="relation-pillar">月干 辛(金)</span>
+      <span class="relation-arrow">→</span>
+      <span>火克金</span>
+      <span class="relation-arrow">→</span>
+      <span class="relation-type type-财星">财星</span>
+    </div>
+    <div class="relation-item">
+      <span class="relation-pillar">时干 壬(水)</span>
+      <span class="relation-arrow">→</span>
+      <span>水克火</span>
+      <span class="relation-arrow">→</span>
+      <span class="relation-type type-官杀">官杀</span>
+    </div>
+  </div>
+</div>
+
+</div>
